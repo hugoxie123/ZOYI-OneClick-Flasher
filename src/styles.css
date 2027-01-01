@@ -2178,6 +2178,10 @@ button, input, select {
   .metric-box strong {
     font-size: 20px;
   }
+  .metric-box span {
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
   .model-grid {
     grid-template-columns: 1fr;
   }

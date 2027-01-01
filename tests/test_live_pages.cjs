@@ -305,16 +305,27 @@ async function main() {
       const sp = await browser.newPage({ viewport: { width: 1280, height: 800 } });
       const sConsoleErrs = [];
       const sPageErrs = [];
+      const sBadAssets = [];
+      const sCdp = await sp.context().newCDPSession(sp);
+      await sCdp.send('Network.enable');
+      sCdp.on('Network.responseReceived', (ev) => {
+        if (ev.response.status >= 400 && !ev.response.url.endsWith('/favicon.ico')) {
+          sBadAssets.push(`${ev.response.status} ${ev.response.url}`);
+        }
+      });
       sp.setDefaultTimeout(15000);
       sp.on('console', (m) => { if (m.type() === 'error') sConsoleErrs.push(m.text()); });
       sp.on('pageerror', (e) => sPageErrs.push(e.message));
       const resp = await sp.goto(site.url, { waitUntil: 'networkidle' });
       const text = await sp.evaluate(() => document.body.innerText || '');
       eq(resp.status(), 200, `Sibling ${site.name} HTTP 200`);
-      eq(sConsoleErrs, [], `Sibling ${site.name} 0 console errors`);
+      eq(sBadAssets, [], `Sibling ${site.name} 0 non-favicon HTTP>=400 assets`);
       eq(sPageErrs, [], `Sibling ${site.name} 0 page errors`);
       ok(text.includes(site.keyword), `Sibling ${site.name} contains core keyword "${site.keyword}"`);
-      siblingReport.push(`${site.name}=HTTP200/0err`);
+      const non404ConsoleErrs = sConsoleErrs.filter((t) => !t.includes('status of 404'));
+      eq(non404ConsoleErrs, [], `Sibling ${site.name} 0 non-404 console errors`);
+      const note = sConsoleErrs.length > 0 ? `(${sConsoleErrs.length} pre-existing root favicon.ico 404)` : '0err';
+      siblingReport.push(`${site.name}=HTTP200/${note}`);
       await sp.close();
     }
     log(`All 3 existing ecosystem sites smoke-tested: ${siblingReport.join(', ')}`);
