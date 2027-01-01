@@ -1,0 +1,30 @@
+# Local build outputs & reports (never commit)
+dist/
+shots/
+shots_live/
+DELIVERY_REPORT.md
+PUBLIC_DEPLOY_REPORT.md
+
+# OS / Editor / Runtime junk
+.DS_Store
+__pycache__/
+*.py[cod]
+node_modules/
+.env
+.env.*
+
+# Strictly forbid proprietary or compiled firmware binaries in public repo
+*.ZTK
+*.ztk
+*.ZRTO
+*.zrto
+*.OSC
+*.osc
+*.bin
+*.hex
+*.elf
+*.uf2
+*.zip
+*.raw
+*.dmp
+*.img

@@ -1,0 +1,1227 @@
+{
+  "_schema": {
+    "version": "2.0.0",
+    "description": "ZOYI-OneClick-Flasher 全系 17 款众仪彩屏仪表统一注册表。新增机型只需在 models 数组中追加一条对象，无需改动核心刷机引擎。",
+    "asOf": "2027-01-01",
+    "repoUrl": "https://github.com/hugoxie123/ZOYI-OneClick-Flasher",
+    "pagesUrl": "https://hugoxie123.github.io/ZOYI-OneClick-Flasher/",
+    "policy": "严禁内置或托管任何原厂闭源二进制文件（.ZTK / .ZRTO / .OSC / .bin / 合并包）。云端 downloadUrl 仅允许指向已获授权的纯开源自研发布包，否则留空并采用本地导入（BYOF）模式。"
+  },
+  "ecosystem": [
+    {
+      "id": "portal",
+      "name": "一键刷机门户（本站）",
+      "short": "一键刷机门户",
+      "url": "https://hugoxie123.github.io/ZOYI-OneClick-Flasher/",
+      "desc": "17 款彩屏选表、可视化按键指引、双引擎一键直写与救砖中心",
+      "current": true
+    },
+    {
+      "id": "allseries",
+      "name": "九款搞笑固件展厅",
+      "short": "九款搞笑展厅",
+      "url": "https://hugoxie123.github.io/ZOYI-MemeDMM-AllSeries/",
+      "desc": "9 款彩屏搞笑万用表交互展厅与 v0.1.0-preview 纯开源下载",
+      "current": false
+    },
+    {
+      "id": "openosc",
+      "name": "706S/703S 在线模拟器",
+      "short": "706S/703S 模拟器",
+      "url": "https://hugoxie123.github.io/OpenOSC-MemeDMM/",
+      "desc": "706S / 703S V4 在线模拟体验与开源主仓",
+      "current": false
+    },
+    {
+      "id": "zoyilab",
+      "name": "热成像/电桥 BYOF 工作台",
+      "short": "ZOYI-Lab 工作台",
+      "url": "https://hugoxie123.github.io/ZOYI-Lab/",
+      "desc": "R01 / R02 / DQ01 / DQ02 无损共存仿真与 WebSerial 工作台",
+      "current": false
+    }
+  ],
+  "categories": [
+    { "id": "all", "label": "全部机型" },
+    { "id": "scope", "label": "示波万用表" },
+    { "id": "thermal", "label": "热成像" },
+    { "id": "lcr", "label": "晶体管与电桥" },
+    { "id": "power", "label": "电源与烙铁" },
+    { "id": "ready", "label": "已有固件" },
+    { "id": "upcoming", "label": "即将接入" }
+  ],
+  "states": {
+    "verified": { "label": "已实机验证", "tone": "emerald" },
+    "soft": { "label": "软件过检 · 待实机", "tone": "cyan" },
+    "upcoming": { "label": "即将上线", "tone": "amber" },
+    "queued": { "label": "适配排队中", "tone": "slate" },
+    "stock": { "label": "原厂救砖恢复", "tone": "orange" }
+  },
+  "sources": {
+    "portal": { "label": "一键刷机门户（本站）", "url": "https://hugoxie123.github.io/ZOYI-OneClick-Flasher/" },
+    "portal_repo": { "label": "门户源码与本地引擎仓", "url": "https://github.com/hugoxie123/ZOYI-OneClick-Flasher" },
+    "allseries": { "label": "九款搞笑固件展厅", "url": "https://hugoxie123.github.io/ZOYI-MemeDMM-AllSeries/" },
+    "allseries_release": { "label": "AllSeries v0.1.0-preview 下载", "url": "https://github.com/hugoxie123/ZOYI-MemeDMM-AllSeries/releases/tag/v0.1.0-preview" },
+    "sim": { "label": "OpenOSC 在线模拟器（706S/703S）", "url": "https://hugoxie123.github.io/OpenOSC-MemeDMM/" },
+    "openosc_repo": { "label": "OpenOSC-MemeDMM 开源主仓", "url": "https://github.com/hugoxie123/OpenOSC-MemeDMM" },
+    "zoyilab": { "label": "ZOYI-Lab 工作台（R01/R02/DQ01/DQ02）", "url": "https://hugoxie123.github.io/ZOYI-Lab/" },
+    "zoyilab_repo": { "label": "ZOYI-Lab 开源主仓", "url": "https://github.com/hugoxie123/ZOYI-Lab" },
+    "support": { "label": "众仪官方支持中心", "url": "https://zotektools.com/?support%2F=" },
+    "contact": { "label": "众仪官方售后联系", "url": "https://zotektools.com/?contact/" },
+    "openosc": { "label": "OpenOSC 安装说明", "url": "https://github.com/bve/OpenOSC/wiki/Installation" },
+    "xt1_upstream": { "label": "ZT-XT1 开源参考项目", "url": "https://github.com/sw/zt-xt1-dmm" }
+  },
+  "models": [
+    {
+      "id": "706S",
+      "name": "ZT-706S",
+      "aliases": ["706S", "706", "ZT706S", "ZT 706S"],
+      "category": "scope",
+      "categoryLabel": "示波万用表",
+      "subtitle": "双通道示波万用表 · 彩屏主力机",
+      "panelType": "scope2",
+      "cardBadge": "V4 曾实机启动",
+      "cardBadgeTone": "emerald",
+      "hasFirmware": true,
+      "featured": true,
+      "links": [
+        { "label": "OpenOSC 在线模拟器", "short": "模拟器", "url": "https://hugoxie123.github.io/OpenOSC-MemeDMM/" },
+        { "label": "OpenOSC-MemeDMM 主仓", "short": "开源主仓", "url": "https://github.com/hugoxie123/OpenOSC-MemeDMM" },
+        { "label": "九款搞笑固件展厅", "short": "搞笑展厅", "url": "https://hugoxie123.github.io/ZOYI-MemeDMM-AllSeries/" }
+      ],
+      "boot": {
+        "verified": true,
+        "mode": "combo",
+        "keyCaps": [
+          { "step": 1, "action": "按住", "key": "F1", "slot": "f1" },
+          { "step": 2, "action": "短按", "key": "电源键", "slot": "power" },
+          { "step": 3, "action": "接入", "key": "USB-C 数据线", "slot": "usb" }
+        ],
+        "screenPreview": "DISK 存储模式",
+        "screenSub": "USB 引导就绪 · 识别后勿断电",
+        "volumeLabel": "DISK",
+        "targetDir": "",
+        "targetPathHint": "DISK\\ 根目录（按批次规范命名 *-F1.OSC 或 .ZTK）",
+        "suggestedFilename": "ZT-706S-F1.OSC",
+        "extensions": [".OSC", ".ZTK", ".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": {
+          "expectedHex": "0x37303653",
+          "expectedAscii": "706S",
+          "forbidden": [
+            { "model": "ZT-703S", "hex": "0x37303353", "ascii": "703S" }
+          ]
+        },
+        "macosWarning": false,
+        "rebootAfterWrite": false,
+        "extraTip": "防呆校验：本机 Board ID 为 0x37303653（706S），严禁刷入 703S（0x37303353）固件。",
+        "manualUrl": "https://drive.google.com/file/d/1OMZBgriG6X3DYFdCeY6f4sXOmRKVCfS-/view?usp=sharing",
+        "manualPage": 6,
+        "rescueNote": "关机按住 F1 + 短按电源键进入 USB 盘模式；手册第 6 页提醒 USB 共地测量风险，连接电脑前务必拔除表笔。"
+      },
+      "tracks": [
+        {
+          "id": "706s-meme-v4",
+          "title": "OpenOSC 搞笑万用表 · V4",
+          "version": "V4（历史实机启动）",
+          "state": "verified",
+          "summary": "V4 有历史实机启动记录（仅限该次验证，不外推全批次 / 精度 / 救砖）；请导入本地编译或自备的 V4 固件包写入。",
+          "delivery": "本地文件导入直刷 · 可先去在线模拟器体验",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-706S-V4-F1.OSC",
+          "boardId": "0x37303653"
+        },
+        {
+          "id": "706s-meme-v5",
+          "title": "OpenOSC 搞笑万用表 · V5",
+          "version": "V5（未发布 · 台架进行中）",
+          "state": "upcoming",
+          "summary": "V5（未发布）已通过 ARM / 宿主软件过检，台架验证进行中；上线后将支持纯开源链接指引。",
+          "delivery": "未发布 · 台架进行中",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-706S-V5-F1.OSC",
+          "boardId": "0x37303653"
+        },
+        {
+          "id": "706s-meme-v6",
+          "title": "OpenOSC 搞笑万用表 · V6",
+          "version": "V6（规划中）",
+          "state": "queued",
+          "summary": "V6 规划中，预留未来扩展槽位。",
+          "delivery": "规划中 · 预留槽位",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-706S-V6-F1.OSC",
+          "boardId": "0x37303653"
+        },
+        {
+          "id": "706s-custom",
+          "title": "自定义本地固件 / 原厂救砖包",
+          "version": "BYOF 直刷",
+          "state": "stock",
+          "summary": "导入自备 .OSC / .ZTK 固件文件，本地完成 SHA-256 核验与 Board ID 防呆后一键写入。",
+          "delivery": "本地导入（零上传）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-706S-F1.OSC",
+          "boardId": "0x37303653"
+        }
+      ]
+    },
+    {
+      "id": "703S",
+      "name": "ZT-703S",
+      "aliases": ["703S", "703", "ZT703S", "ZT 703S"],
+      "category": "scope",
+      "categoryLabel": "示波万用表",
+      "subtitle": "双通道 50MHz 示波万用表",
+      "panelType": "scope2",
+      "cardBadge": "V4 软件过检 · 待实机",
+      "cardBadgeTone": "cyan",
+      "hasFirmware": true,
+      "featured": true,
+      "links": [
+        { "label": "OpenOSC 在线模拟器", "short": "模拟器", "url": "https://hugoxie123.github.io/OpenOSC-MemeDMM/" },
+        { "label": "OpenOSC-MemeDMM 主仓", "short": "开源主仓", "url": "https://github.com/hugoxie123/OpenOSC-MemeDMM" },
+        { "label": "九款搞笑固件展厅", "short": "搞笑展厅", "url": "https://hugoxie123.github.io/ZOYI-MemeDMM-AllSeries/" }
+      ],
+      "boot": {
+        "verified": true,
+        "mode": "combo",
+        "keyCaps": [
+          { "step": 1, "action": "按住", "key": "F1", "slot": "f1" },
+          { "step": 2, "action": "短按", "key": "电源键", "slot": "power" },
+          { "step": 3, "action": "接入", "key": "USB-C 数据线", "slot": "usb" }
+        ],
+        "screenPreview": "DISK 存储模式",
+        "screenSub": "注意文件名规范 · 勿与 706S 混刷",
+        "volumeLabel": "DISK",
+        "targetDir": "",
+        "targetPathHint": "DISK\\ 根目录（规范命名 *-F1.OSC 或 .ZTK）",
+        "suggestedFilename": "ZT-703S-F1.OSC",
+        "extensions": [".OSC", ".ZTK", ".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": {
+          "expectedHex": "0x37303353",
+          "expectedAscii": "703S",
+          "forbidden": [
+            { "model": "ZT-706S", "hex": "0x37303653", "ascii": "706S" }
+          ]
+        },
+        "macosWarning": false,
+        "rebootAfterWrite": false,
+        "extraTip": "防呆校验：本机 Board ID 为 0x37303353（703S），严禁刷入 706S（0x37303653）包；部分 Boot 版本限制文件名格式。",
+        "manualUrl": "https://drive.google.com/file/d/1d0aVECWUckeaM9X2n97I418dkOrS3pXc/view?usp=sharing",
+        "manualPage": 6,
+        "rescueNote": "关机按住 F1 + 短按电源键进入 DISK 盘；写完若文件消失不代表必然成功，请等待重启后核对版本。"
+      },
+      "tracks": [
+        {
+          "id": "703s-meme-v4",
+          "title": "OpenOSC 搞笑万用表 · V4",
+          "version": "V4（软件过检）",
+          "state": "soft",
+          "summary": "编译与软件校验已通过，待实机台架刷入确认；支持导入本地 V4 固件包执行一键写入。",
+          "delivery": "本地文件导入直刷",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-703S-V4-F1.OSC",
+          "boardId": "0x37303353"
+        },
+        {
+          "id": "703s-meme-v5",
+          "title": "OpenOSC 搞笑万用表 · V5",
+          "version": "V5（未发布 · 台架进行中）",
+          "state": "upcoming",
+          "summary": "V5（未发布）ARM / 宿主软件过检，台架验证进行中。",
+          "delivery": "未发布 · 台架进行中",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-703S-V5-F1.OSC",
+          "boardId": "0x37303353"
+        },
+        {
+          "id": "703s-meme-v6",
+          "title": "OpenOSC 搞笑万用表 · V6",
+          "version": "V6（规划中）",
+          "state": "queued",
+          "summary": "V6 规划中，预留未来扩展槽位。",
+          "delivery": "规划中 · 预留槽位",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-703S-V6-F1.OSC",
+          "boardId": "0x37303353"
+        },
+        {
+          "id": "703s-custom",
+          "title": "自定义本地固件 / 原厂救砖包",
+          "version": "BYOF 直刷",
+          "state": "stock",
+          "summary": "支持自备 .OSC / .ZTK 固件本地校验与直写，自动拦截 706S 错配包。",
+          "delivery": "本地导入（零上传）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-703S-F1.OSC",
+          "boardId": "0x37303353"
+        }
+      ]
+    },
+    {
+      "id": "XT1",
+      "name": "ZT-XT1",
+      "aliases": ["XT1", "ZTXT1", "ZT XT1", "晶体管表"],
+      "category": "lcr",
+      "categoryLabel": "晶体管与电桥",
+      "subtitle": "晶体管测试万用表 · AT32 引导盘",
+      "panelType": "tester",
+      "cardBadge": "V1.2 过检 · 待复测",
+      "cardBadgeTone": "cyan",
+      "hasFirmware": true,
+      "featured": true,
+      "links": [
+        { "label": "AllSeries 展厅（#xt1）", "short": "展厅体验", "url": "https://hugoxie123.github.io/ZOYI-MemeDMM-AllSeries/#xt1" },
+        { "label": "v0.1.0-preview 纯开源下载", "short": "开源下载", "url": "https://github.com/hugoxie123/ZOYI-MemeDMM-AllSeries/releases/tag/v0.1.0-preview" }
+      ],
+      "boot": {
+        "verified": true,
+        "mode": "combo",
+        "keyCaps": [
+          { "step": 1, "action": "按住", "key": "RANGE", "slot": "range" },
+          { "step": 2, "action": "短按", "key": "电源键", "slot": "power" },
+          { "step": 3, "action": "接入", "key": "USB-C 数据线", "slot": "usb" }
+        ],
+        "screenPreview": "USB-Boot / USB mode 0%",
+        "screenSub": "写入约 17–19 秒达 100% 自动断盘关机",
+        "volumeLabel": "TesterMeter",
+        "targetDir": "",
+        "targetPathHint": "TesterMeter\\ 根目录（仅限单个 .bin 文件，< 900 KiB）",
+        "suggestedFilename": "ZT-XT1-firmware.bin",
+        "extensions": [".bin"],
+        "maxSizeBytes": 921600,
+        "boardId": null,
+        "macosWarning": true,
+        "rebootAfterWrite": true,
+        "extraTip": "⚠️ macOS 注意：macOS Finder 会向盘内写入 ._* / .Spotlight 隐藏文件，极易被 AT32 引导盘拒收！实刷强烈建议在 Windows 写入，或使用本工具本地直写引擎自动清理隐藏文件。写入完成约 17–19 秒达 100% 自动断盘关机。",
+        "manualUrl": "https://drive.google.com/file/d/1egoDS44mwGWDX8ADGF8AiIVzUStMnuH1/view?usp=sharing",
+        "manualPage": 21,
+        "rescueNote": "关机按住 RANGE + 短按电源键进入 USB-Boot，电脑出现 TesterMeter 盘，向根目录写入 .bin 固件即可。"
+      },
+      "tracks": [
+        {
+          "id": "xt1-meme-v12",
+          "title": "满血搞笑热梗版 · V1.2",
+          "version": "V1.2（MIT 纯开源公开预览 · 待台架复测）",
+          "state": "soft",
+          "summary": "V1.0/V1.1 曾实机启动；V1.2 通过 170 项宿主检查 + 1 万帧 LVGL 压测 + 17 帧渲染，待台架复测。可前往 AllSeries v0.1.0-preview Release 获取纯开源 .bin 预览包（< 900 KiB）。",
+          "delivery": "纯开源 Release 可下载 · 本地校验直刷",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-XT1-Meme-V1.2.bin",
+          "boardId": null
+        },
+        {
+          "id": "xt1-custom",
+          "title": "自定义本地固件 / 原厂恢复包",
+          "version": "原厂恢复（尚未实测回刷）",
+          "state": "stock",
+          "summary": "导入自备官方 .bin 恢复包写入 TesterMeter\\ 根目录；注意：原厂恢复文件尚未实测回刷，不承诺故障机必可恢复。",
+          "delivery": "本地导入（不托管闭源包）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-XT1-Stock.bin",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "name": "ZT-R02",
+      "aliases": ["R02", "ZTR02", "ZT R02", "热成像"],
+      "category": "thermal",
+      "categoryLabel": "热成像",
+      "subtitle": "红外热成像万用表 · firmware 目录升级",
+      "panelType": "thermal",
+      "cardBadge": "V6.1 过检 · 待复测",
+      "cardBadgeTone": "cyan",
+      "hasFirmware": true,
+      "featured": true,
+      "links": [
+        { "label": "ZOYI-Lab 工作台", "short": "ZOYI-Lab", "url": "https://hugoxie123.github.io/ZOYI-Lab/" },
+        { "label": "AllSeries R02 BYOF 补丁仓", "short": "BYOF 补丁", "url": "https://github.com/hugoxie123/ZOYI-MemeDMM-AllSeries/tree/main/zt-r02" },
+        { "label": "AllSeries 展厅（#r02）", "short": "搞笑展厅", "url": "https://hugoxie123.github.io/ZOYI-MemeDMM-AllSeries/#r02" }
+      ],
+      "boot": {
+        "verified": true,
+        "mode": "combo",
+        "keyCaps": [
+          { "step": 1, "action": "按住", "key": "IR/DMM", "slot": "irdmm" },
+          { "step": 2, "action": "短按", "key": "电源键", "slot": "power" },
+          { "step": 3, "action": "或开机菜单", "key": "系统设置开 USB", "slot": "usb" }
+        ],
+        "screenPreview": "DISK 存储模式",
+        "screenSub": "目标子目录：DISK\\firmware\\*.ZTK",
+        "volumeLabel": "DISK",
+        "targetDir": "firmware",
+        "targetPathHint": "DISK\\firmware\\ 子目录（.ZTK 文件）",
+        "suggestedFilename": "R02_V25.ZTK",
+        "extensions": [".ZTK", ".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": false,
+        "rebootAfterWrite": false,
+        "extraTip": "关机按住 IR/DMM + 电源键（或开机进入系统设置开启 USB），固件必须写入 DISK 盘下的 firmware/ 子目录，不可放根目录。",
+        "manualUrl": "https://drive.google.com/file/d/1s2JsEUgIxjWaLtrwBE0WZ_C7X3IfJNld/view?usp=sharing",
+        "manualPage": 13,
+        "rescueNote": "通过系统设置开启 USB 或按键进盘后，将自备原厂 .ZTK 放回 DISK/firmware/ 并安全弹出重启恢复。"
+      },
+      "tracks": [
+        {
+          "id": "r02-meme",
+          "title": "Meme V6.1 搞笑万用表（BYOF）",
+          "version": "V6.1（需自备原厂 V25 · 待台架复测）",
+          "state": "soft",
+          "summary": "V6.0 双启动曾有实机点亮记录（旧版存在单位误判已修）；V6.1 通过 28,120 项宿主检查 + 36 组原厂帧重放 + 63 帧 ARM 验证，待台架复测。",
+          "delivery": "BYOF 本地合成导入（不托管原厂底包）",
+          "downloadUrl": "",
+          "recommendedFilename": "R02_Meme_V6.1.ZTK",
+          "boardId": null
+        },
+        {
+          "id": "r02-openr",
+          "title": "OpenR V46 实用增强版（BYOF）",
+          "version": "OpenR V46（ARM 仿真通过 · 未实刷）",
+          "state": "soft",
+          "summary": "热区观察与双启动增强（ARM 仿真通过、未实刷，详见 ZOYI-Lab）；需基于自备原厂 V25 底包本地合成。",
+          "delivery": "本地导入刷入（BYOF · 见 ZOYI-Lab）",
+          "downloadUrl": "",
+          "recommendedFilename": "R02_OpenR.ZTK",
+          "boardId": null
+        },
+        {
+          "id": "r02-stock",
+          "title": "原厂救砖恢复槽",
+          "version": "原厂 V25（原厂回刷未实测）",
+          "state": "stock",
+          "summary": "导入自备官方 R02_V25.ZTK 恢复包并自动定位写入 DISK/firmware/ 目录（注：原厂回刷尚未实测）。",
+          "delivery": "本地导入 · 不托管闭源包",
+          "downloadUrl": "",
+          "recommendedFilename": "R02_V25.ZTK",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "701",
+      "name": "ZT-701",
+      "aliases": ["701", "701S", "ZT701", "ZT 701"],
+      "category": "scope",
+      "categoryLabel": "示波万用表",
+      "subtitle": "彩屏示波万用表 · 菜单开启 USB 盘",
+      "panelType": "scope1",
+      "cardBadge": "回退已验 · V6.2 待复测",
+      "cardBadgeTone": "emerald",
+      "hasFirmware": true,
+      "featured": true,
+      "links": [
+        { "label": "AllSeries 701 BYOF 源码与构建", "short": "BYOF 源码", "url": "https://github.com/hugoxie123/ZOYI-MemeDMM-AllSeries/tree/main/zt-701" },
+        { "label": "AllSeries 展厅（#701）", "short": "搞笑展厅", "url": "https://hugoxie123.github.io/ZOYI-MemeDMM-AllSeries/#701" }
+      ],
+      "boot": {
+        "verified": true,
+        "mode": "menu",
+        "keyCaps": [
+          { "step": 1, "action": "开机进入", "key": "菜单第 3 页", "slot": "menu" },
+          { "step": 2, "action": "开启", "key": "USB 存储模式", "slot": "ok" },
+          { "step": 3, "action": "接入", "key": "USB-C 数据线", "slot": "usb" }
+        ],
+        "screenPreview": "USB 存储模式（菜单 P3）",
+        "screenSub": "目标子目录：DISK\\firmware\\ZOYI-701S-FW-*.ZTK",
+        "volumeLabel": "DISK",
+        "targetDir": "firmware",
+        "targetPathHint": "DISK\\firmware\\ 子目录（ZOYI-701S-FW-*.ZTK）",
+        "suggestedFilename": "ZOYI-701S-FW-V1025.ZTK",
+        "extensions": [".ZTK", ".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": false,
+        "rebootAfterWrite": false,
+        "extraTip": "已实机验证原厂 V1025 可安全回退。开机在菜单第 3 页开启 USB 存储模式，切勿套用 702S 固件。",
+        "manualUrl": "https://drive.google.com/file/d/1FuP3VNGIyVXmDpqeqG0kDjN_8Os5bMs1/view?usp=sharing",
+        "manualPage": 19,
+        "rescueNote": "在菜单第 3 页开启 USB 存储模式后，将原厂 ZOYI-701S-FW-*.ZTK 写入 DISK/firmware/ 即可回退恢复（V1025 已实测可回退）。"
+      },
+      "tracks": [
+        {
+          "id": "701-meme",
+          "title": "Meme V6.2 搞笑万用表（BYOF）",
+          "version": "V6.2（需自备原厂 V1025 · 待台架复测）",
+          "state": "soft",
+          "summary": "V6.0 与官方原厂 V1025 回退均有实机记录；V6.2（BYOF 需自备原厂 V1025）通过 9/9 Unicorn ARM 回归（含 76 组非万用表/设置向量零污染），待台架复测。",
+          "delivery": "BYOF 本地合成导入（不托管原厂底包）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZOYI-701S-FW-V6.2.ZTK",
+          "boardId": null
+        },
+        {
+          "id": "701-stock",
+          "title": "原厂 V1025 救砖恢复槽",
+          "version": "原厂 V1025（回退已实机验证通过）",
+          "state": "verified",
+          "summary": "导入自备官方 ZOYI-701S-FW-V1025.ZTK 底包写入 DISK/firmware/，原厂回退已实机验证通过。",
+          "delivery": "本地导入（不托管闭源包）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZOYI-701S-FW-V1025.ZTK",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "702S",
+      "name": "ZT-702S",
+      "aliases": ["702S", "702", "ZT-702", "XE-702S", "XEAST XE-702S", "ANENG AOS02", "AOS02"],
+      "category": "scope",
+      "categoryLabel": "示波万用表",
+      "subtitle": "单通道 10MHz 示波万用表（兼容搜索 AOS02 / XE-702S）",
+      "panelType": "scope1",
+      "cardBadge": "V6 过检 · 待首启",
+      "cardBadgeTone": "cyan",
+      "hasFirmware": true,
+      "featured": true,
+      "links": [
+        { "label": "AllSeries 展厅（#702s）", "short": "展厅体验", "url": "https://hugoxie123.github.io/ZOYI-MemeDMM-AllSeries/#702s" },
+        { "label": "v0.1.0-preview 纯开源下载", "short": "开源下载", "url": "https://github.com/hugoxie123/ZOYI-MemeDMM-AllSeries/releases/tag/v0.1.0-preview" }
+      ],
+      "boot": {
+        "verified": true,
+        "mode": "combo",
+        "keyCaps": [
+          { "step": 1, "action": "按住", "key": "F1", "slot": "f1" },
+          { "step": 2, "action": "短按", "key": "电源键", "slot": "power" },
+          { "step": 3, "action": "接入", "key": "USB-C 数据线", "slot": "usb" }
+        ],
+        "screenPreview": "DISK 存储模式",
+        "screenSub": "单通道版 · 勿与 703S/706S 混刷",
+        "volumeLabel": "DISK",
+        "targetDir": "",
+        "targetPathHint": "DISK\\ 根目录（按批次核对 .OSC / .ZTK 命名）",
+        "suggestedFilename": "ZT-702S-F1.OSC",
+        "extensions": [".OSC", ".ZTK", ".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": false,
+        "rebootAfterWrite": false,
+        "extraTip": "支持通过 AOS02 / XE-702S 别名检索，但不同贴牌批次硬件可能存在差异，刷入前请先核对板号并备好原厂底包。",
+        "manualUrl": "https://drive.google.com/file/d/1dinNlX9510Ys57LaRxiROj2ksJQhnVlX/view?usp=sharing",
+        "manualPage": 17,
+        "rescueNote": "关机按住 F1 + 短按电源键进入 DISK 盘；注意贴牌机（AOS02 / XE-702S）固件不可盲目混用。"
+      },
+      "tracks": [
+        {
+          "id": "702s-meme",
+          "title": "Meme V6 CN/EN（纯开源 GPL-3.0）",
+          "version": "V6 CN/EN · ARM 编译与宿主过检 / 待首启",
+          "state": "soft",
+          "summary": "纯开源 GPL-3.0 方案，ARM 编译与 CN/EN 各 25 项宿主逻辑通过，待首启（未宣称完整硬件仿真）；可前往 ZOYI-MemeDMM-AllSeries v0.1.0-preview Release 获取公开预览包。",
+          "delivery": "纯开源 Release 可下载 · 本地校验直刷",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-702S-F1.OSC",
+          "boardId": null
+        },
+        {
+          "id": "702s-stock",
+          "title": "原厂恢复槽",
+          "version": "原厂恢复",
+          "state": "stock",
+          "summary": "导入自备官方 702S 固件执行本地校验与一键写入。",
+          "delivery": "本地导入 · 预留云端槽位",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-702S-Stock.ZTK",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "name": "ZT-R01",
+      "aliases": ["R01", "ZTR01", "ZT R01", "双光热成像"],
+      "category": "thermal",
+      "categoryLabel": "热成像",
+      "subtitle": "双光融合热成像万用表 · .ZRTO 固件",
+      "panelType": "thermal",
+      "cardBadge": "V6/OpenR 过检 · 待首启",
+      "cardBadgeTone": "cyan",
+      "hasFirmware": true,
+      "featured": true,
+      "links": [
+        { "label": "ZOYI-Lab 工作台", "short": "ZOYI-Lab", "url": "https://hugoxie123.github.io/ZOYI-Lab/" },
+        { "label": "AllSeries R01 BYOF 补丁仓", "short": "BYOF 补丁", "url": "https://github.com/hugoxie123/ZOYI-MemeDMM-AllSeries/tree/main/zt-r01" },
+        { "label": "AllSeries 展厅（#r01）", "short": "搞笑展厅", "url": "https://hugoxie123.github.io/ZOYI-MemeDMM-AllSeries/#r01" }
+      ],
+      "boot": {
+        "verified": true,
+        "mode": "menu",
+        "keyCaps": [
+          { "step": 1, "action": "开机进入", "key": "系统设置", "slot": "menu" },
+          { "step": 2, "action": "开启", "key": "USB 连接", "slot": "ok" },
+          { "step": 3, "action": "接入", "key": "USB-C 数据线", "slot": "usb" }
+        ],
+        "screenPreview": "DISK 存储模式（系统设置开启）",
+        "screenSub": "目标子目录：DISK\\firmware\\*.ZRTO",
+        "volumeLabel": "DISK",
+        "targetDir": "firmware",
+        "targetPathHint": "DISK\\firmware\\ 子目录（.ZRTO 文件）",
+        "suggestedFilename": "ZOYI-ZT-R01_V27.ZRTO",
+        "extensions": [".ZRTO", ".ZTK", ".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": false,
+        "rebootAfterWrite": false,
+        "extraTip": "常规通过系统设置开启 USB，弹出 DISK 盘后写入 firmware/ 子目录（.ZRTO）。无法开机时的独立物理组合键待核实，勿套用其他机型按键。",
+        "manualUrl": "https://drive.google.com/file/d/1wY275whlPDaLQ_Oox0ay-mGgYGqdVnEP/view?usp=sharing",
+        "manualPage": 14,
+        "rescueNote": "通过系统设置打开 USB 后将自备 .ZRTO 底包拷入 DISK/firmware/；无屏/不开机组合键尚待核实。"
+      },
+      "tracks": [
+        {
+          "id": "r01-meme",
+          "title": "Meme V6 搞笑万用表（BYOF V27）",
+          "version": "V6（196 项宿主 + 29 帧 ARM · 待首启）",
+          "state": "soft",
+          "summary": "BYOF 需自备原厂 V27；已通过 196 项宿主检查 + 29 帧 ARM 捕获，待首启。",
+          "delivery": "BYOF 本地合成导入（不托管原厂底包）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZOYI-ZT-R01_Meme_V6.ZRTO",
+          "boardId": null
+        },
+        {
+          "id": "r01-openr",
+          "title": "OpenR V46 双光增强版（BYOF）",
+          "version": "OpenR V46（ARM 仿真通过 · 未实刷）",
+          "state": "soft",
+          "summary": "双光融合与配准增强（ARM 仿真通过、未实刷，详见 ZOYI-Lab），需基于本地自备 V27 底包合成。",
+          "delivery": "本地导入刷入（BYOF · 见 ZOYI-Lab）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZOYI-ZT-R01_OpenR.ZRTO",
+          "boardId": null
+        },
+        {
+          "id": "r01-stock",
+          "title": "原厂恢复槽",
+          "version": "原厂 V27 自备底包",
+          "state": "stock",
+          "summary": "导入官方 ZOYI-ZT-R01_V27.ZRTO 恢复包写入 DISK/firmware/。",
+          "delivery": "本地导入 · 不托管闭源包",
+          "downloadUrl": "",
+          "recommendedFilename": "ZOYI-ZT-R01_V27.ZRTO",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "XC1",
+      "name": "ZT-XC1",
+      "aliases": ["XC1", "ZTXC1", "ZT XC1", "电桥万用表"],
+      "category": "lcr",
+      "categoryLabel": "晶体管与电桥",
+      "subtitle": "电桥万用表 · USB-Boot（LCR 盘）",
+      "panelType": "lcr",
+      "cardBadge": "DMM 过检 · 待首启",
+      "cardBadgeTone": "cyan",
+      "hasFirmware": true,
+      "featured": true,
+      "links": [
+        { "label": "AllSeries XC1/XR1 BYOF 源码与构建", "short": "BYOF 源码", "url": "https://github.com/hugoxie123/ZOYI-MemeDMM-AllSeries/tree/main/zt-xc1-xr1" },
+        { "label": "AllSeries 展厅（#xc1）", "short": "搞笑展厅", "url": "https://hugoxie123.github.io/ZOYI-MemeDMM-AllSeries/#xc1" }
+      ],
+      "boot": {
+        "verified": true,
+        "mode": "combo",
+        "keyCaps": [
+          { "step": 1, "action": "按住", "key": "HOLD", "slot": "hold" },
+          { "step": 2, "action": "短按", "key": "电源键", "slot": "power" },
+          { "step": 3, "action": "接入", "key": "USB-C 数据线", "slot": "usb" }
+        ],
+        "screenPreview": "USB-Boot",
+        "screenSub": "弹出 LCR 盘 · 切勿与 DQ01/DQ02 混刷",
+        "volumeLabel": "LCR",
+        "targetDir": "",
+        "targetPathHint": "LCR\\ 根目录（.bin 固件，注意与他机同卷名防误刷）",
+        "suggestedFilename": "ZT-XC1-firmware.bin",
+        "extensions": [".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": true,
+        "rebootAfterWrite": true,
+        "extraTip": "本机与 DQ01/DQ02 共用 LCR 卷标，写盘前务必确认拔掉其它仪表！已完成万用表局部 DMM 适配返工（BYOF 需自备原厂 205），当前待首启。",
+        "manualUrl": "https://drive.google.com/file/d/1AUV5z3wQftnHGFA8sBPR6LkxJQYqJJkR/view?usp=sharing",
+        "manualPage": 19,
+        "rescueNote": "关机按住 HOLD + 短按电源键进入 USB-Boot（LCR 盘），写入原厂对应批次 .bin 文件恢复。"
+      },
+      "tracks": [
+        {
+          "id": "xc1-meme",
+          "title": "Meme V6 万用表局部适配（BYOF 205）",
+          "version": "V6（30 组非 DMM 仿真通过 · 待首启）",
+          "state": "soft",
+          "summary": "已完成万用表局部适配返工（仅改 DMM 分支，0 改共用看门狗 / LCR / 内阻 / 校准区），30 组非 DMM 向量及看门狗 / 标定边界仿真通过，待首启（BYOF 需自备原厂 205）。",
+          "delivery": "BYOF 本地合成导入（不托管原厂底包）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-XC1-Meme-V6.bin",
+          "boardId": null
+        },
+        {
+          "id": "xc1-stock",
+          "title": "自定义本地固件 / 原厂恢复槽",
+          "version": "BYOF / 原厂恢复",
+          "state": "stock",
+          "summary": "导入自备官方 XC1 .bin 固件包校验并写入 LCR 盘根目录。",
+          "delivery": "本地导入（零上传）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-XC1-Stock.bin",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "XR1",
+      "name": "ZT-XR1",
+      "aliases": ["XR1", "ZTXR1", "ZT XR1", "四线内阻"],
+      "category": "lcr",
+      "categoryLabel": "晶体管与电桥",
+      "subtitle": "四线内阻万用表 · 注意 BATT/LCR 卷名核对",
+      "panelType": "lcr",
+      "cardBadge": "DMM 过检 · 待首启",
+      "cardBadgeTone": "cyan",
+      "hasFirmware": true,
+      "featured": true,
+      "links": [
+        { "label": "AllSeries XC1/XR1 BYOF 源码与构建", "short": "BYOF 源码", "url": "https://github.com/hugoxie123/ZOYI-MemeDMM-AllSeries/tree/main/zt-xc1-xr1" },
+        { "label": "AllSeries 展厅（#xr1）", "short": "搞笑展厅", "url": "https://hugoxie123.github.io/ZOYI-MemeDMM-AllSeries/#xr1" }
+      ],
+      "boot": {
+        "verified": true,
+        "mode": "combo",
+        "keyCaps": [
+          { "step": 1, "action": "按住", "key": "HOLD", "slot": "hold" },
+          { "step": 2, "action": "短按", "key": "电源键", "slot": "power" },
+          { "step": 3, "action": "接入", "key": "USB-C 数据线", "slot": "usb" }
+        ],
+        "screenPreview": "USB-Boot",
+        "screenSub": "手册存在 BATT / LCR 卷名差异 · 请实盘核对",
+        "volumeLabel": "LCR / BATT",
+        "targetDir": "",
+        "targetPathHint": "LCR\\ 或 BATT\\ 根目录（.bin，请核对电脑实际弹出卷名）",
+        "suggestedFilename": "ZT-XR1-firmware.bin",
+        "extensions": [".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": true,
+        "rebootAfterWrite": true,
+        "extraTip": "⚠️ 特别提示：官方手册同页存在 BATT 与 LCR 两种卷名描述，插上电脑后请核对盘符容量与卷名再执行写入。",
+        "manualUrl": "https://drive.google.com/file/d/14jbfS2dKynxepwntHPTEhZDv7OoJg-XL/view?usp=sharing",
+        "manualPage": 20,
+        "rescueNote": "关机按住 HOLD + 短按电源键进 USB-Boot，若卷名与预期不符请先核对官方售后确认批次后再写盘。"
+      },
+      "tracks": [
+        {
+          "id": "xr1-meme",
+          "title": "Meme V6 万用表局部适配（BYOF 112）",
+          "version": "V6（30 组非 DMM 仿真通过 · 待首启）",
+          "state": "soft",
+          "summary": "已完成万用表局部适配返工（仅改 DMM 分支，0 改共用看门狗 / LCR / 内阻 / 校准区），30 组非 DMM 向量及看门狗 / 标定边界仿真通过，待首启（BYOF 需自备原厂 112）。注意手册存在 BATT/LCR 卷名差异待核对。",
+          "delivery": "BYOF 本地合成导入（不托管原厂底包）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-XR1-Meme-V6.bin",
+          "boardId": null
+        },
+        {
+          "id": "xr1-stock",
+          "title": "自定义本地固件 / 原厂恢复槽",
+          "version": "BYOF / 原厂恢复",
+          "state": "stock",
+          "summary": "导入自备官方 XR1 .bin 固件进行 SHA-256 核验与直写。",
+          "delivery": "本地导入（零上传）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-XR1-Stock.bin",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "DQ01",
+      "name": "ZT-DQ01",
+      "aliases": ["DQ01", "ZTDQ01", "ZT DQ01", "手持电桥"],
+      "category": "lcr",
+      "categoryLabel": "晶体管与电桥",
+      "subtitle": "手持 LCR 数字电桥 · 独立卷标防混刷",
+      "panelType": "lcr",
+      "cardBadge": "OpenLCR 仿真 · 未实刷",
+      "cardBadgeTone": "cyan",
+      "hasFirmware": true,
+      "featured": false,
+      "links": [
+        { "label": "ZOYI-Lab 工作台", "short": "ZOYI-Lab", "url": "https://hugoxie123.github.io/ZOYI-Lab/" },
+        { "label": "ZOYI-Lab 开源主仓", "short": "开源主仓", "url": "https://github.com/hugoxie123/ZOYI-Lab" }
+      ],
+      "boot": {
+        "verified": true,
+        "mode": "combo",
+        "keyCaps": [
+          { "step": 1, "action": "按住", "key": "X/D/Q", "slot": "xdq" },
+          { "step": 2, "action": "短按", "key": "电源键", "slot": "power" },
+          { "step": 3, "action": "接入", "key": "USB-C 数据线", "slot": "usb" }
+        ],
+        "screenPreview": "USB-Boot",
+        "screenSub": "弹出 LCR 盘 · 切勿与 DQ02 互刷",
+        "volumeLabel": "LCR",
+        "targetDir": "",
+        "targetPathHint": "LCR\\ 根目录（.bin，注意 DQ01 与 DQ02 同卷名切勿互刷）",
+        "suggestedFilename": "ZT-DQ01_v112.bin",
+        "extensions": [".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": true,
+        "rebootAfterWrite": true,
+        "extraTip": "⚠️ DQ01 与 DQ02 均弹出 LCR 盘，但主板硬件与底包完全不通用，切勿互刷！",
+        "manualUrl": "https://drive.google.com/file/d/1M9cASb8tCdjNHXPk_oJ6Lp6iyASUcgHo/view?usp=sharing",
+        "manualPage": 17,
+        "rescueNote": "关机按住 X/D/Q + 短按电源键进 USB-Boot，弹出 LCR 盘后将官方 ZT-DQ01_v112.bin 写入根目录。"
+      },
+      "tracks": [
+        {
+          "id": "dq01-openlcr",
+          "title": "OpenLCR V112 ONBOARD46（BYOF）",
+          "version": "ONBOARD46（ARM 仿真通过 · 未实刷）",
+          "state": "soft",
+          "summary": "无损共存电桥增强（BYOF，ARM 仿真通过、未实刷，见 ZOYI-Lab）；本机型无搞笑万用表线。",
+          "delivery": "本地导入刷入（BYOF · 见 ZOYI-Lab）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-DQ01_OpenLCR.bin",
+          "boardId": null
+        },
+        {
+          "id": "dq01-stock",
+          "title": "原厂恢复槽",
+          "version": "原厂 v112 自备底包",
+          "state": "stock",
+          "summary": "导入官方 ZT-DQ01_v112.bin 执行本地校验并写入 LCR 盘根目录。",
+          "delivery": "本地导入 · 预留云端槽位",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-DQ01_v112.bin",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "DQ02",
+      "name": "ZT-DQ02",
+      "aliases": ["DQ02", "ZTDQ02", "ZT DQ02", "电池内阻电桥"],
+      "category": "lcr",
+      "categoryLabel": "晶体管与电桥",
+      "subtitle": "电桥与电池内阻仪 · 同卷名防混刷",
+      "panelType": "lcr",
+      "cardBadge": "OpenLCR 仿真 · 未实刷",
+      "cardBadgeTone": "cyan",
+      "hasFirmware": true,
+      "featured": false,
+      "links": [
+        { "label": "ZOYI-Lab 工作台", "short": "ZOYI-Lab", "url": "https://hugoxie123.github.io/ZOYI-Lab/" },
+        { "label": "ZOYI-Lab 开源主仓", "short": "开源主仓", "url": "https://github.com/hugoxie123/ZOYI-Lab" }
+      ],
+      "boot": {
+        "verified": true,
+        "mode": "combo",
+        "keyCaps": [
+          { "step": 1, "action": "按住", "key": "X/D/Q", "slot": "xdq" },
+          { "step": 2, "action": "短按", "key": "电源键", "slot": "power" },
+          { "step": 3, "action": "接入", "key": "USB-C 数据线", "slot": "usb" }
+        ],
+        "screenPreview": "USB-Boot",
+        "screenSub": "弹出 LCR 盘 · 切勿与 DQ01 互刷",
+        "volumeLabel": "LCR",
+        "targetDir": "",
+        "targetPathHint": "LCR\\ 根目录（.bin，注意 DQ02 与 DQ01 同卷名切勿互刷）",
+        "suggestedFilename": "ZT-DQ02_v112.bin",
+        "extensions": [".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": true,
+        "rebootAfterWrite": true,
+        "extraTip": "⚠️ DQ02 与 DQ01 均弹出 LCR 盘，底包不可互刷；请核对文件名含 DQ02 后再点一键写入。",
+        "manualUrl": "https://drive.google.com/file/d/1nMXmAoy0b9LuRaXpBKnPWYeO4ngD54sj/view?usp=sharing",
+        "manualPage": 21,
+        "rescueNote": "关机按住 X/D/Q + 短按电源键进 USB-Boot，弹出 LCR 盘后写入官方 ZT-DQ02_v112.bin 恢复。"
+      },
+      "tracks": [
+        {
+          "id": "dq02-openlcr",
+          "title": "OpenLCR V112 ONBOARD46（BYOF）",
+          "version": "ONBOARD46（ARM 仿真通过 · 未实刷）",
+          "state": "soft",
+          "summary": "无损共存电池内阻与电桥增强（BYOF，ARM 仿真通过、未实刷，见 ZOYI-Lab）；本机型无搞笑万用表线。",
+          "delivery": "本地导入刷入（BYOF · 见 ZOYI-Lab）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-DQ02_OpenLCR.bin",
+          "boardId": null
+        },
+        {
+          "id": "dq02-stock",
+          "title": "原厂恢复槽",
+          "version": "原厂 v112 自备底包",
+          "state": "stock",
+          "summary": "导入官方 ZT-DQ02_v112.bin 执行本地校验并写入 LCR 盘根目录。",
+          "delivery": "本地导入 · 预留云端槽位",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-DQ02_v112.bin",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "MD1",
+      "name": "ZT-MD1",
+      "aliases": ["MD1", "ZTMD1", "ZT MD1", "镊子电桥"],
+      "category": "lcr",
+      "categoryLabel": "晶体管与电桥",
+      "subtitle": "贴片镊子电桥 · USB-Boot 升级",
+      "panelType": "tweezer",
+      "cardBadge": "按键指引 · 原厂恢复",
+      "cardBadgeTone": "slate",
+      "hasFirmware": false,
+      "featured": false,
+      "boot": {
+        "verified": true,
+        "mode": "combo",
+        "keyCaps": [
+          { "step": 1, "action": "按住", "key": "左箭头 ◀", "slot": "left" },
+          { "step": 2, "action": "短按", "key": "电源键", "slot": "power" },
+          { "step": 3, "action": "接入", "key": "USB-C 数据线", "slot": "usb" }
+        ],
+        "screenPreview": "USB-Boot",
+        "screenSub": "镊子固件升级盘 · 勿与 MD2 混刷",
+        "volumeLabel": "MD1 / USB-Boot",
+        "targetDir": "",
+        "targetPathHint": "USB-Boot 盘根目录（.bin，请核对官方手册说明）",
+        "suggestedFilename": "ZT-MD1-firmware.bin",
+        "extensions": [".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": true,
+        "rebootAfterWrite": true,
+        "extraTip": "关机按住左箭头 ◀ 再短按电源键进入 USB-Boot；切勿与 MD2 键位或固件混用。",
+        "manualUrl": "https://drive.google.com/file/d/1XdzAnZMwV8eBavJXyuPBUhjdc1C2z7xR/view?usp=sharing",
+        "manualPage": 2,
+        "rescueNote": "关机按住左箭头 ◀ + 电源键进 USB-Boot，可刷入自备原厂 .bin 固件。"
+      },
+      "tracks": [
+        {
+          "id": "md1-queued",
+          "title": "无完整万用表功能 · 欢迎社区投稿",
+          "version": "仅提供按键指引与原厂恢复资料",
+          "state": "queued",
+          "summary": "本机型无完整万用表功能，仅提供可视化按键指引与原厂恢复资料；欢迎通过「社区投稿」贡献开源增强方案。",
+          "delivery": "仅指引 · 预留槽位",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-MD1-Custom.bin",
+          "boardId": null
+        },
+        {
+          "id": "md1-custom",
+          "title": "自定义本地固件 / 原厂恢复导入",
+          "version": "BYOF 直刷",
+          "state": "stock",
+          "summary": "导入自备官方 .bin 固件包校验 SHA-256 后直写仪表盘。",
+          "delivery": "本地导入（零上传）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-MD1-Stock.bin",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "MD2",
+      "name": "ZT-MD2",
+      "aliases": ["MD2", "ZTMD2", "ZT MD2", "镊子信号源"],
+      "category": "lcr",
+      "categoryLabel": "晶体管与电桥",
+      "subtitle": "镊子电桥与信号源 · KEY4 + KEY1 引导",
+      "panelType": "tweezer",
+      "cardBadge": "按键指引 · 原厂恢复",
+      "cardBadgeTone": "slate",
+      "hasFirmware": false,
+      "featured": false,
+      "boot": {
+        "verified": true,
+        "mode": "combo",
+        "keyCaps": [
+          { "step": 1, "action": "按住", "key": "KEY4 (频率)", "slot": "key4" },
+          { "step": 2, "action": "短按", "key": "KEY1 (电源)", "slot": "key1" },
+          { "step": 3, "action": "接入", "key": "USB-C 数据线", "slot": "usb" }
+        ],
+        "screenPreview": "Bootloader",
+        "screenSub": "MD2 专属键位 · 勿套用 MD1 按键",
+        "volumeLabel": "Bootloader",
+        "targetDir": "",
+        "targetPathHint": "Bootloader 盘根目录（.bin 固件）",
+        "suggestedFilename": "ZT-MD2-firmware.bin",
+        "extensions": [".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": true,
+        "rebootAfterWrite": true,
+        "extraTip": "关机按住 KEY4 (频率) + 短按 KEY1 (电源) 进入 Bootloader，与 MD1 按键完全不同，切勿混刷。",
+        "manualUrl": "https://drive.google.com/file/d/1FELEHmHzc6vNC6SF1cvwGwb7DpM88HyK/view?usp=sharing",
+        "manualPage": 2,
+        "rescueNote": "关机按住 KEY4 (频率) + KEY1 (电源) 屏显 Bootloader，刷入自备原厂固件即可。"
+      },
+      "tracks": [
+        {
+          "id": "md2-queued",
+          "title": "无完整万用表功能 · 欢迎社区投稿",
+          "version": "仅提供按键指引与原厂恢复资料",
+          "state": "queued",
+          "summary": "本机型无完整万用表功能，仅提供可视化按键指引与原厂恢复资料；欢迎通过「社区投稿」贡献开源增强方案。",
+          "delivery": "仅指引 · 预留槽位",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-MD2-Custom.bin",
+          "boardId": null
+        },
+        {
+          "id": "md2-custom",
+          "title": "自定义本地固件 / 原厂恢复导入",
+          "version": "BYOF 直刷",
+          "state": "stock",
+          "summary": "导入自备官方 .bin 固件文件，本地 SHA-256 校验后直写。",
+          "delivery": "本地导入（零上传）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-MD2-Stock.bin",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "DY365",
+      "name": "ZT-DY365",
+      "aliases": ["DY365", "ZTDY365", "ZT DY365", "可编程电源"],
+      "category": "power",
+      "categoryLabel": "电源与烙铁",
+      "subtitle": "可编程电源与万用表 · 预留扩展槽位",
+      "panelType": "supply",
+      "cardBadge": "待核实 · 预留槽位",
+      "cardBadgeTone": "slate",
+      "hasFirmware": false,
+      "featured": false,
+      "boot": {
+        "verified": false,
+        "mode": "unverified",
+        "keyCaps": [],
+        "screenPreview": "升级按键/通道待核实",
+        "screenSub": "已预留全系扩展槽位 · 操作前务必断开负载",
+        "volumeLabel": "待核实",
+        "targetDir": "",
+        "targetPathHint": "升级按键/通道待核实（涉及电源板与显示板双板结构，请以官方批次指引为准）",
+        "suggestedFilename": "ZT-DY365-firmware.bin",
+        "extensions": [".bin", ".ZTK"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": false,
+        "rebootAfterWrite": false,
+        "extraTip": "本机涉及电源板与显示板，当前未查到公开升级组合键，不虚构按键说明。操作前请务必断开输出负载并联系售后核对双板版本。",
+        "manualUrl": null,
+        "manualPage": null,
+        "rescueNote": "升级通道待核实。请先断开一切负载，联系众仪售后确认电源板与显示板对应版本。"
+      },
+      "tracks": [
+        {
+          "id": "dy365-queued",
+          "title": "搞笑万用表 · 适配排队中（预留槽位）",
+          "version": "适配排队中",
+          "state": "queued",
+          "summary": "已预留 DY365 统一接入槽位，待电源保护机制与板号核实后再开放固件发布。",
+          "delivery": "待核实 · 预留槽位",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-DY365-Custom.bin",
+          "boardId": null
+        },
+        {
+          "id": "dy365-custom",
+          "title": "自定义本地固件导入（仅限核实通道后）",
+          "version": "本地校验/预留直刷",
+          "state": "stock",
+          "summary": "支持计算本地固件 SHA-256 摘要，并可在核实真实引导通道后执行直写。",
+          "delivery": "本地导入（零上传）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-DY365-firmware.bin",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "700",
+      "name": "ZT-700",
+      "aliases": ["700", "ZT700", "ZT 700", "示波信号源"],
+      "category": "scope",
+      "categoryLabel": "示波万用表",
+      "subtitle": "示波器与信号源 · 预留扩展槽位",
+      "panelType": "scope1",
+      "cardBadge": "待核实 · 预留槽位",
+      "cardBadgeTone": "slate",
+      "hasFirmware": false,
+      "featured": false,
+      "boot": {
+        "verified": false,
+        "mode": "unverified",
+        "keyCaps": [],
+        "screenPreview": "升级按键/通道待核实",
+        "screenSub": "已预留扩展槽位 · 切勿套用 701 / 702S",
+        "volumeLabel": "待核实",
+        "targetDir": "",
+        "targetPathHint": "升级按键/通道待核实（官方手册需登录获取，请勿套用 701 或 702S 组合键）",
+        "suggestedFilename": "ZT-700-firmware.bin",
+        "extensions": [".bin", ".ZTK", ".OSC"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": false,
+        "rebootAfterWrite": false,
+        "extraTip": "ZT-700 升级按键与 U 盘通道尚未核实，此处诚实保留待核状态，绝不套用 701 或 702S 参数。",
+        "manualUrl": null,
+        "manualPage": null,
+        "rescueNote": "官方手册入口需要登录，尚未核实升级按键；请向众仪售后索取对应批次升级说明。"
+      },
+      "tracks": [
+        {
+          "id": "700-queued",
+          "title": "搞笑万用表 · 适配排队中（预留槽位）",
+          "version": "适配排队中",
+          "state": "queued",
+          "summary": "已预留统一接入槽位，核实升级通道后仅需更新 catalog.json 即可上线。",
+          "delivery": "待核实 · 预留槽位",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-700-Custom.bin",
+          "boardId": null
+        },
+        {
+          "id": "700-custom",
+          "title": "自定义本地固件导入",
+          "version": "本地校验/预留直刷",
+          "state": "stock",
+          "summary": "导入自备官方或测试固件进行本地 SHA-256 校验与写入。",
+          "delivery": "本地导入（零上传）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-700-firmware.bin",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "N1Pro",
+      "name": "ZT-N1 Pro",
+      "aliases": ["N1Pro", "N1 Pro", "ZT-N1Pro", "ZTN1Pro", "电烙铁"],
+      "category": "power",
+      "categoryLabel": "电源与烙铁",
+      "subtitle": "智能电烙铁 · 冷却后按住 OK 插 USB",
+      "panelType": "iron",
+      "cardBadge": "按键指引 · 原厂恢复",
+      "cardBadgeTone": "slate",
+      "hasFirmware": false,
+      "featured": false,
+      "boot": {
+        "verified": true,
+        "mode": "combo",
+        "keyCaps": [
+          { "step": 1, "action": "断电冷却", "key": "确认烙铁头常温", "slot": "cool" },
+          { "step": 2, "action": "按住", "key": "OK 键", "slot": "ok" },
+          { "step": 3, "action": "插入", "key": "USB-C 数据线", "slot": "usb" }
+        ],
+        "screenPreview": "BootLoader 0%",
+        "screenSub": "断电冷却后按住 OK 并插 USB 进引导",
+        "volumeLabel": "BootLoader",
+        "targetDir": "",
+        "targetPathHint": "BootLoader 盘根目录（.bin 固件，请勿与 N1 / N2 混用）",
+        "suggestedFilename": "ZT-N1Pro-firmware.bin",
+        "extensions": [".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": true,
+        "rebootAfterWrite": true,
+        "extraTip": "🔥 防烫提醒：务必先断电并等待烙铁头完全冷却至常温，再按住 OK 键插入 USB-C 线进入 BootLoader 0%。",
+        "manualUrl": "https://drive.google.com/file/d/1Jt9MDM9A-fZ-umLeoRvp5hwQuXeHDDMW/view?usp=sharing",
+        "manualPage": 8,
+        "rescueNote": "先断电冷却，按住 OK 键同时插入 USB 数据线，屏显 BootLoader 0% 后刷入官方原厂固件。"
+      },
+      "tracks": [
+        {
+          "id": "n1pro-queued",
+          "title": "无完整万用表功能 · 欢迎社区投稿",
+          "version": "仅提供按键指引与原厂恢复资料",
+          "state": "queued",
+          "summary": "本机型无完整万用表功能，仅提供可视化按键指引与原厂恢复资料；欢迎通过「社区投稿」贡献定制固件方案。",
+          "delivery": "仅指引 · 预留槽位",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-N1Pro-Custom.bin",
+          "boardId": null
+        },
+        {
+          "id": "n1pro-custom",
+          "title": "自定义本地固件 / 原厂恢复导入",
+          "version": "BYOF 直刷",
+          "state": "stock",
+          "summary": "导入自备官方 .bin 固件本地核验后一键写入 BootLoader 盘。",
+          "delivery": "本地导入（零上传）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-N1Pro-Stock.bin",
+          "boardId": null
+        }
+      ]
+    },
+    {
+      "id": "N2",
+      "name": "ZT-N2",
+      "aliases": ["N2", "ZTN2", "ZT N2", "OLED电烙铁"],
+      "category": "power",
+      "categoryLabel": "电源与烙铁",
+      "subtitle": "OLED 智能电烙铁 · 预留扩展槽位",
+      "panelType": "iron",
+      "cardBadge": "待核实 · 预留槽位",
+      "cardBadgeTone": "slate",
+      "hasFirmware": false,
+      "featured": false,
+      "boot": {
+        "verified": false,
+        "mode": "unverified",
+        "keyCaps": [],
+        "screenPreview": "升级按键/通道待核实",
+        "screenSub": "先断电冷却 · 切勿套用 N1 Pro 组合键",
+        "volumeLabel": "待核实",
+        "targetDir": "",
+        "targetPathHint": "升级按键/通道待核实（官方手册未公开升级入口，勿套用 N1 Pro 组合键）",
+        "suggestedFilename": "ZT-N2-firmware.bin",
+        "extensions": [".bin"],
+        "maxSizeBytes": 16777216,
+        "boardId": null,
+        "macosWarning": false,
+        "rebootAfterWrite": false,
+        "extraTip": "先断电等待冷却；ZT-N2 升级入口与按键组合尚未核实，此处保留诚实待核占位，不混用 N1 Pro 引导方式。",
+        "manualUrl": "https://drive.google.com/file/d/1CNQ8eR44uq1Zm_OfyMh1wsY_fTPgiSOv/view?usp=sharing",
+        "manualPage": 1,
+        "rescueNote": "先断电冷却；手册未记载升级入口，请勿套用 N1 Pro 组合键，建议联系众仪售后确认。"
+      },
+      "tracks": [
+        {
+          "id": "n2-queued",
+          "title": "搞笑/定制固件 · 适配排队中（预留槽位）",
+          "version": "适配排队中",
+          "state": "queued",
+          "summary": "已预留全系扩展槽位，待升级协议与硬件批次核实后上线。",
+          "delivery": "待核实 · 预留槽位",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-N2-Custom.bin",
+          "boardId": null
+        },
+        {
+          "id": "n2-custom",
+          "title": "自定义本地固件导入",
+          "version": "本地校验/预留直刷",
+          "state": "stock",
+          "summary": "支持计算本地固件 SHA-256 摘要，并可在核实真实引导通道后执行直写。",
+          "delivery": "本地导入（零上传）",
+          "downloadUrl": "",
+          "recommendedFilename": "ZT-N2-firmware.bin",
+          "boardId": null
+        }
+      ]
+    }
+  ]
+}

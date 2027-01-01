@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>众仪 ZOYI 一键自动刷机中心 · 全系彩屏统一基座</title>
+  <meta name="description" content="众仪全系 17 款彩屏仪表一键自动刷机门户：选机型 → 按图按键进 U 盘 → 选固件点一键自动写入。零原厂闭源二进制（BYOF）。">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect width='36' height='36' rx='8' fill='%23080c12'/%3E%3Crect x='2' y='2' width='32' height='32' rx='7' stroke='%23324663' stroke-width='2'/%3E%3Cpath d='M8 22L13 13L18 23L23 11L28 20' stroke='%2300e5ff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='28' cy='20' r='2.4' fill='%23ff6b2b'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Precision Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button type="button" class="brand" id="brandHomeBtn" aria-label="返回众仪全系选表大厅">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+              <rect x="2" y="2" width="32" height="32" rx="8" stroke="currentColor" stroke-width="2.2"/>
+              <path d="M8 22L13 13L18 23L23 11L28 20" stroke="#00e5ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="28" cy="20" r="2.3" fill="#ff6b2b"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>ZOYI 一键刷机中心</strong>
+            <small>全系 17 款彩屏统一基座</small>
+          </span>
+        </button>
+
+        <div class="topbar-status" id="envCapsule" role="status" aria-live="polite" data-channel="offline">
+          <span class="status-text" id="envCapsuleText">正在检测本机刷写通道...</span>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="icon-btn btn-submit-nav" id="submitModalBtn" aria-haspopup="dialog" aria-controls="submitDrawer">
+            <span class="btn-icon" aria-hidden="true">✨</span>
+            <span class="btn-label">社区投稿 / 接入新机型</span>
+          </button>
+          <button type="button" class="icon-btn" id="rescueDrawerBtn" aria-haspopup="dialog" aria-controls="rescueDrawer">
+            <span class="btn-icon" aria-hidden="true">🛟</span>
+            <span class="btn-label">原厂救砖 / 安全须知</span>
+          </button>
+          <button type="button" class="icon-btn theme-btn" id="themeToggleBtn" aria-label="切换暗色或亮色主题" title="切换暗色 / 亮色">
+            <span class="btn-icon" id="themeToggleIcon" aria-hidden="true">☀️</span>
+            <span class="btn-label" id="themeToggleLabel">亮色</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Compact 4-Site Ecosystem Navigation Bar -->
+    <nav class="eco-nav" id="ecoNav" aria-label="众仪开源生态四站互链">
+      <div class="eco-nav-inner">
+        <span class="eco-nav-label">生态四站</span>
+        <div class="eco-nav-links" id="ecoNavLinks">
+          <a class="eco-pill active" href="https://hugoxie123.github.io/ZOYI-OneClick-Flasher/" aria-current="page">⚡ 一键刷机门户（本站）</a>
+          <a class="eco-pill" href="https://hugoxie123.github.io/ZOYI-MemeDMM-AllSeries/" target="_blank" rel="noopener noreferrer">🎭 九款搞笑展厅 ↗</a>
+          <a class="eco-pill" href="https://hugoxie123.github.io/OpenOSC-MemeDMM/" target="_blank" rel="noopener noreferrer">📺 706S/703S 模拟器 ↗</a>
+          <a class="eco-pill" href="https://hugoxie123.github.io/ZOYI-Lab/" target="_blank" rel="noopener noreferrer">🔬 ZOYI-Lab 工作台 ↗</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="main-wrap">
+      <!-- ==================== HOME HALL VIEW ==================== -->
+      <section id="homeView" class="view-section" aria-label="众仪全系 17 款选表大厅">
+        <div class="hero-banner">
+          <div class="hero-copy">
+            <div class="hero-kicker">
+              <span class="kicker-chip">ZOYI ONE-CLICK FLASHER</span>
+              <span class="kicker-slogan">一套统一基座，持续接入众仪全系彩屏机型</span>
+            </div>
+            <h1 class="hero-title">选机型 <span class="arrow">→</span> 按图按键进 U 盘 <span class="arrow">→</span> 选固件点一键自动写入</h1>
+            <p class="hero-sub">
+              自动识别 U 盘目录与规范文件名 · 本地 SHA-256 核验零上传 · 型号防呆防错刷 · 无仪表也可直接体验完整三步演示
+            </p>
+          </div>
+          <div class="hero-metrics" aria-label="基座覆盖概览">
+            <div class="metric-box">
+              <strong id="metricTotal">17</strong>
+              <span>全系彩屏机型</span>
+            </div>
+            <div class="metric-box accent-cyan">
+              <strong id="metricReady">11</strong>
+              <span>已有固件 / 方案</span>
+            </div>
+            <div class="metric-box accent-orange">
+              <strong>3 步</strong>
+              <span>可视化一键直写</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Category Filter Bar -->
+        <div class="filter-bar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="搜型号或别名：706S、703S、XT1、R02、701、AOS02、XE-702S..."
+              autocomplete="off"
+              aria-label="搜索众仪机型或别名"
+            >
+            <button type="button" class="search-clear" id="searchClearBtn" hidden aria-label="清空搜索">✕</button>
+          </div>
+
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="按品类筛选机型">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <div class="grid-meta">
+          <span id="gridCountText">已显示 17 / 17 款众仪彩屏仪表</span>
+          <span class="grid-tip">热门机型置顶 · 点击任意卡片进入 3 步一键刷机工作台</span>
+        </div>
+
+        <!-- 17-Model Card Grid -->
+        <div class="model-grid" id="modelGrid" aria-live="polite">
+          <!-- Rendered by app.js -->
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p>没有找到匹配的众仪型号</p>
+          <button type="button" class="btn btn-secondary" id="resetFilterBtn">重置搜索与筛选</button>
+        </div>
+
+        <!-- Community Submission / New Model Onboarding Banner -->
+        <aside class="community-cta-banner" aria-label="社区投稿与接入新机型">
+          <div class="cta-banner-copy">
+            <strong>✨ 欢迎达人与开发者投稿纯开源固件 / BYOF 脚本 / 实机验机反馈</strong>
+            <p>所有机型由 <code>catalog.json</code> 数据驱动，仅接受纯开源代码与合法文档，严禁上传原厂闭源二进制。</p>
+          </div>
+          <div class="cta-banner-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="homeSubmitBtn">✨ 打开投稿草稿生成器</button>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/hugoxie123/ZOYI-OneClick-Flasher/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">📖 PR 接入指南 ↗</a>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ==================== MODEL 3-STEP WORKBENCH VIEW ==================== -->
+      <section id="workbenchView" class="view-section" hidden aria-label="机型 3 步一键刷机工作台">
+        <!-- Workbench Top Nav -->
+        <div class="wb-header">
+          <button type="button" class="btn btn-ghost back-btn" id="backToHallBtn">
+            ← 返回全系选表大厅
+          </button>
+          <div class="wb-model-meta">
+            <div class="wb-title-row">
+              <h1 id="wbModelName">ZT-706S</h1>
+              <span class="badge" id="wbModelBadge">已实机验证</span>
+              <span class="wb-cat-tag" id="wbModelCategory">示波万用表</span>
+            </div>
+            <p class="wb-subtitle" id="wbModelSubtitle">双通道示波万用表 · 彩屏主力机</p>
+          </div>
+          <div class="wb-header-actions">
+            <button type="button" class="btn btn-demo-pill" id="topDemoTriggerBtn">
+              🎬 无设备交互演示
+            </button>
+            <a class="btn btn-ghost" id="wbManualLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+              📖 官方手册
+            </a>
+          </div>
+        </div>
+
+        <!-- Per-Model Precision Ecosystem Links Strip -->
+        <div class="wb-eco-strip" id="wbEcoStrip">
+          <div class="wb-eco-links" id="wbEcoLinks">
+            <!-- Populated by app.js -->
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" id="wbSubmitBtn">✨ 投稿该机型固件 / 验机反馈</button>
+        </div>
+
+        <!-- Compact 1-line Safety Notice -->
+        <div class="compact-safety" role="note">
+          <span class="safety-dot" aria-hidden="true">⚡</span>
+          <span>刷机前请先拔掉表笔并断开被测电路，务必使用<strong>支持数据传输的 USB 数据线</strong>（勿用纯充电线）。</span>
+        </div>
+
+        <!-- 3-Step Vertical / Responsive Flow -->
+        <div class="steps-stack">
+          <!-- ==================== STEP 1: VISUAL KEY GUIDE ==================== -->
+          <article class="step-card" id="step1Card">
+            <header class="step-head">
+              <span class="step-num">STEP 1</span>
+              <div class="step-head-text">
+                <h2>按键进入 U 盘模式</h2>
+                <p id="step1Lead">对照实体面板发光键位操作，使仪表在电脑端挂载为升级 U 盘</p>
+              </div>
+              <span class="step-chip" id="step1ModeChip">物理组合键引导</span>
+            </header>
+
+            <div class="step1-grid">
+              <!-- Left: High-contrast SVG Physical Instrument Panel -->
+              <div class="panel-stage" id="svgPanelContainer" aria-label="实体面板按键高亮示意图">
+                <!-- Rendered by svg-panels.js -->
+              </div>
+
+              <!-- Right: Keycaps + Screen Preview + Target Drive Path -->
+              <div class="step1-guide">
+                <div class="keycaps-block">
+                  <div class="block-label">物理操作步骤</div>
+                  <div class="keycaps-row" id="keycapsRow">
+                    <!-- Rendered by app.js -->
+                  </div>
+                </div>
+
+                <div class="preview-cards">
+                  <div class="info-tile">
+                    <span class="tile-label">仪表屏幕预期画面</span>
+                    <strong class="tile-value mono cyan" id="screenPreviewText">DISK 存储模式</strong>
+                    <small class="tile-sub" id="screenPreviewSub">USB 引导就绪</small>
+                  </div>
+                  <div class="info-tile">
+                    <span class="tile-label">电脑预期出现盘名与写入路径</span>
+                    <strong class="tile-value mono orange" id="volumeLabelText">DISK</strong>
+                    <small class="tile-sub mono" id="targetPathHintText">DISK\ 根目录</small>
+                  </div>
+                </div>
+
+                <div class="model-tip-box" id="modelExtraTip">
+                  <!-- Model specific accurate tip / macOS / Board ID warning -->
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== STEP 2: SELECT FIRMWARE ==================== -->
+          <article class="step-card" id="step2Card">
+            <header class="step-head">
+              <span class="step-num">STEP 2</span>
+              <div class="step-head-text">
+                <h2>选择固件版本或导入本地文件</h2>
+                <p>本站不托管任何原厂闭源二进制包；选择本地固件后自动计算 SHA-256 与型号防呆校验（零上传）</p>
+              </div>
+              <span class="step-chip" id="step2ReadyChip">等待选择固件</span>
+            </header>
+
+            <!-- Firmware Version Track Cards -->
+            <div class="track-grid" id="trackGrid" role="radiogroup" aria-label="固件版本列表">
+              <!-- Rendered by app.js -->
+            </div>
+
+            <!-- Local Firmware Dropzone & Validator -->
+            <div class="dropzone-panel">
+              <div class="dropzone" id="fileDropzone" tabindex="0" role="button" aria-label="点击或拖放固件文件到此区域">
+                <input type="file" id="firmwareFileInput" hidden>
+                <div class="dropzone-inner">
+                  <span class="drop-icon" aria-hidden="true">📦</span>
+                  <div class="drop-copy">
+                    <strong id="dropzoneTitle">拖放本地固件到这里，或点击选择文件</strong>
+                    <span id="dropzoneMeta">支持扩展名：.OSC / .ZTK / .bin · 纯浏览器本地校验，绝不上传服务器</span>
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="pickFileBtn">选择本地固件</button>
+                </div>
+              </div>
+
+              <!-- Cloud Download Reserved Hint (when downloadUrl empty and no file loaded) -->
+              <div class="cloud-slot-hint" id="cloudSlotHint">
+                <span class="hint-badge">云端槽位预留</span>
+                <span id="cloudSlotHintText">当前版本暂未开放云端直连下载：请先导入本地固件文件，或点击下方「🎬 演示模式」体验完整一键刷机流程。</span>
+              </div>
+
+              <!-- Local File Inspection Result -->
+              <div class="file-inspect" id="fileInspectBox" hidden>
+                <div class="inspect-header">
+                  <div class="inspect-status" id="inspectStatusBadge">校验通过</div>
+                  <button type="button" class="btn btn-ghost btn-sm" id="clearFileBtn">移除文件</button>
+                </div>
+                <div class="inspect-grid">
+                  <div class="inspect-item">
+                    <span>原始文件</span>
+                    <strong class="mono" id="inspectOrigName">-</strong>
+                  </div>
+                  <div class="inspect-item">
+                    <span>文件体积</span>
+                    <strong class="mono" id="inspectFileSize">-</strong>
+                  </div>
+                  <div class="inspect-item">
+                    <span>目标写入路径预览</span>
+                    <strong class="mono cyan" id="inspectTargetPath">-</strong>
+                  </div>
+                  <div class="inspect-item inspect-item-full">
+                    <span>本地计算 SHA-256（Web Crypto · 零上传）</span>
+                    <code class="mono sha-code" id="inspectSha256">-</code>
+                  </div>
+                </div>
+                <div class="inspect-alerts" id="inspectAlerts"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ==================== STEP 3: ONE-CLICK AUTO FLASH ==================== -->
+          <article class="step-card step3-card" id="step3Card">
+            <header class="step-head">
+              <span class="step-num">STEP 3</span>
+              <div class="step-head-text">
+                <h2>一键自动刷入仪表</h2>
+                <p>支持本地直写引擎自动识盘、Chrome/Edge 免安装直写，以及无设备交互演示</p>
+              </div>
+              <div class="mode-switch-wrap">
+                <label class="demo-toggle" for="demoModeToggle">
+                  <input type="checkbox" id="demoModeToggle">
+                  <span class="toggle-track" aria-hidden="true"></span>
+                  <span class="toggle-label">🎬 演示模式 · 未连仪表可试玩</span>
+                </label>
+              </div>
+            </header>
+
+            <!-- Drive Connection Status Bar -->
+            <div class="drive-panel" id="drivePanel">
+              <div class="drive-panel-head">
+                <div class="drive-indicator" id="driveIndicator" data-state="waiting">
+                  <span class="indicator-dot" aria-hidden="true"></span>
+                  <div>
+                    <strong id="driveStatusTitle">正在检测刷写通道...</strong>
+                    <small id="driveStatusSub">请先按 Step 1 进入仪表 U 盘模式</small>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="refreshDrivesBtn" hidden>↻ 刷新仪表盘</button>
+              </div>
+
+              <!-- Local Engine Drive Selector -->
+              <div class="drive-selector-row" id="driveSelectorRow" hidden>
+                <label for="driveSelect">已识别的目标可移动盘：</label>
+                <select id="driveSelect" aria-label="选择目标仪表盘"></select>
+                <span class="drive-meta mono" id="driveMetaBadge"></span>
+              </div>
+
+              <!-- Optional Clean Flags for Local Engine -->
+              <div class="flash-options-row" id="localOptionsRow" hidden>
+                <label class="opt-check">
+                  <input type="checkbox" id="optCleanOld" checked>
+                  <span>自动清理目标目录同扩展名旧固件</span>
+                </label>
+                <label class="opt-check">
+                  <input type="checkbox" id="optCleanMacDot" checked>
+                  <span>自动清理 macOS 隐藏文件（._*）</span>
+                </label>
+              </div>
+
+              <!-- Local Engine Source Download Bar (shown on public HTTPS / non-local origins) -->
+              <div class="local-engine-bar" id="localEngineSourceBar" hidden>
+                <span>需要全自动识别仪表盘 &amp; 清理 macOS <code>._*</code> 文件？</span>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/hugoxie123/ZOYI-OneClick-Flasher" target="_blank" rel="noopener noreferrer">⬇️ 下载本地自动识盘引擎源码（GitHub 仓库）↗</a>
+              </div>
+
+              <!-- Browser Fallback Notice (Safari / Firefox / Mobile / file://) -->
+              <div class="fallback-box" id="browserFallbackBox" hidden>
+                <div class="fallback-title">当前浏览器不支持网页直写磁盘，提供两种无障碍方案：</div>
+                <ol class="fallback-steps">
+                  <li><strong>方案一（免安装下载规范文件）：</strong>点击下方「下载规范文件名固件」，按 Step 1 提示拖入仪表盘对应路径即可。</li>
+                  <li><strong>方案二（全自动一键刷入）：</strong>改用桌面版 <strong>Chrome / Edge</strong> 访问，或双击本项目目录中的 <code>一键启动_Windows.bat</code> / <code>一键启动_Mac.command</code> 启动本地直写引擎。</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Primary Action Buttons -->
+            <div class="action-bar">
+              <button type="button" class="btn btn-primary btn-flash" id="primaryFlashBtn">
+                <span id="primaryFlashLabel">⚡ 一键自动刷入仪表</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="downloadRenamedBtn" hidden>
+                ⬇ 下载已改好规范文件名的固件
+              </button>
+              <button type="button" class="btn btn-demo-action" id="startDemoBtn">
+                🎬 体验一键自动刷机演示
+              </button>
+            </div>
+
+            <!-- Live Progress & Result Console -->
+            <div class="flash-console" id="flashConsole" hidden aria-live="polite">
+              <div class="console-banner" id="consoleModeBanner" data-mode="real">
+                <span id="consoleModeBadge">[真实磁盘写入 · SHA-256 核验中]</span>
+                <span class="mono" id="consolePercentText">0%</span>
+              </div>
+
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+                <div class="progress-fill" id="progressFill" style="width:0%"></div>
+              </div>
+
+              <div class="console-stages" id="consoleStages">
+                <!-- Stages populated dynamically -->
+              </div>
+
+              <!-- Final Outcome Card -->
+              <div class="outcome-card" id="outcomeCard" hidden>
+                <div class="outcome-head">
+                  <span class="outcome-icon" id="outcomeIcon" aria-hidden="true">✅</span>
+                  <div>
+                    <div class="outcome-mode-pill" id="outcomeModePill">[真实磁盘写入 · SHA-256 已核验]</div>
+                    <h3 id="outcomeTitle">固件刷入完成</h3>
+                  </div>
+                </div>
+                <p class="outcome-desc" id="outcomeDesc"></p>
+                <div class="outcome-details mono" id="outcomeDetails"></div>
+                <div class="outcome-next" id="outcomeNextGuide"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with 4-Site Ecosystem Matrix -->
+    <footer class="app-footer">
+      <div class="footer-eco-wrap">
+        <div class="footer-eco-grid" id="footerEcoGrid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+      <div class="footer-inner">
+        <span>ZOYI-OneClick-Flasher · 纯零第三方依赖 · 本地校验零上传 · 严禁内置原厂闭源二进制</span>
+        <span class="mono">GPL-3.0-only · Schema v2.0 · 17 Models</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== COMMUNITY SUBMISSION DRAWER ==================== -->
+  <div class="drawer-backdrop" id="submitBackdrop" hidden></div>
+  <aside class="drawer drawer-wide" id="submitDrawer" role="dialog" aria-modal="true" aria-labelledby="submitDrawerTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="submitDrawerTitle">✨ 社区投稿 / 接入新机型</h2>
+      <button type="button" class="icon-btn" id="closeSubmitBtn" aria-label="关闭投稿抽屉">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="compliance-alert" role="note">
+        <strong>⛔ 合规红线：严禁上传原厂闭源二进制！</strong>
+        <span>切勿在 Issue / PR 中附带 <code>.ZTK</code> / <code>.ZRTO</code> / <code>.OSC</code> / <code>.bin</code> 合并包或设备转储，仅接收纯开源固件、BYOF 补丁脚本与合法文档。</span>
+      </div>
+
+      <form class="submit-form" id="submitForm">
+        <div class="form-row-2">
+          <label class="form-field">
+            <span>目标机型</span>
+            <select id="subModelSelect"></select>
+          </label>
+          <label class="form-field">
+            <span>投稿类型</span>
+            <select id="subTypeSelect">
+              <option value="纯开源固件">纯开源固件</option>
+              <option value="BYOF 补丁脚本">BYOF 补丁脚本</option>
+              <option value="实机验机反馈">实机验机反馈</option>
+              <option value="按键与救砖资料">按键与救砖资料</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="form-field" id="subCustomModelWrap" hidden>
+          <span>新机型型号（例如 ZT-XXX）</span>
+          <input type="text" id="subCustomModelInput" placeholder="输入未收录的众仪机型名称">
+        </label>
+
+        <div class="form-row-2">
+          <label class="form-field">
+            <span>开源协议</span>
+            <select id="subLicenseSelect">
+              <option value="GPL-3.0-only">GPL-3.0-only</option>
+              <option value="MIT">MIT</option>
+              <option value="BYOF（仅提交原创源码与补丁脚本）">BYOF（仅原创脚本）</option>
+              <option value="文档 / 按键与救砖资料">文档 / 救砖资料</option>
+            </select>
+          </label>
+          <label class="form-field">
+            <span>验证状态</span>
+            <select id="subVerifySelect">
+              <option value="软件仿真 / 编译过检">软件仿真 / 编译过检</option>
+              <option value="台架首启 / 实机验证">台架首启 / 实机验证</option>
+              <option value="待测 / 招募首启">待测 / 招募首启</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="form-field">
+          <span>开源仓库或纯开源 Release 地址（选填）</span>
+          <input type="url" id="subRepoUrl" placeholder="https://github.com/...">
+        </label>
+
+        <label class="form-field">
+          <span>亮点说明 / 验证范围 / 注意事项</span>
+          <textarea id="subHighlights" rows="3" placeholder="简述功能亮点、测试项数、已知限制、板号或盘名注意事项..."></textarea>
+        </label>
+
+        <label class="opt-check submit-confirm">
+          <input type="checkbox" id="subNoOemConfirm" checked>
+          <span>我确认本投稿不包含任何原厂闭源二进制、设备转储或个人隐私路径。</span>
+        </label>
+      </form>
+
+      <div class="draft-section">
+        <div class="draft-head">
+          <span>实时生成的 GitHub Issue Markdown 草稿</span>
+          <span class="copy-toast" id="subCopyToast" hidden>已复制！</span>
+        </div>
+        <textarea id="subMarkdownPreview" class="draft-preview mono" readonly rows="8"></textarea>
+      </div>
+
+      <div class="submit-actions">
+        <button type="button" class="btn btn-secondary" id="subCopyBtn">📋 一键复制模板</button>
+        <a class="btn btn-primary" id="subIssueLink" href="https://github.com/hugoxie123/ZOYI-OneClick-Flasher/issues/new" target="_blank" rel="noopener noreferrer">🚀 前往 GitHub 提交 Issue ↗</a>
+      </div>
+
+      <div class="contrib-note">
+        <span>想直接通过 PR 接入新机型？只需编辑 <code>catalog.json</code> 并运行 <code>python3 build.py &amp;&amp; python3 tools/audit.py</code>：</span>
+        <a id="subContribLink" href="https://github.com/hugoxie123/ZOYI-OneClick-Flasher/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">查看 PR 接入指南（CONTRIBUTING.md）↗</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== RESCUE & SAFETY DRAWER ==================== -->
+  <div class="drawer-backdrop" id="rescueBackdrop" hidden></div>
+  <aside class="drawer" id="rescueDrawer" role="dialog" aria-modal="true" aria-labelledby="rescueDrawerTitle" hidden>
+    <div class="drawer-head">
+      <h2 id="rescueDrawerTitle">🛟 原厂救砖与安全须知</h2>
+      <button type="button" class="icon-btn" id="closeRescueBtn" aria-label="关闭抽屉">✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="drawer-section">
+        <h3>1. 刷机前三条硬性安全线</h3>
+        <ul>
+          <li><strong>拔表笔、断电路：</strong>连接电脑 USB 前，务必先拔出全部表笔并断开任何带电被测电路，防止 USB 共地短路风险。</li>
+          <li><strong>核对机型与板号：</strong>外观相近机型固件<strong>绝对不能互刷</strong>（如 <code>706S</code> 0x37303653 vs <code>703S</code> 0x37303353，<code>DQ01</code> vs <code>DQ02</code> 同为 LCR 盘，<code>MD1</code> vs <code>MD2</code> 键位与固件不同）。</li>
+          <li><strong>macOS 隐藏文件避坑：</strong><code>ZT-XT1</code> 等 AT32 引导盘极易被 macOS 写入的 <code>._*</code> / <code>.Spotlight-V100</code> 触发拒收，建议 Windows 写入或使用本工具本地引擎自动清理。</li>
+        </ul>
+      </div>
+
+      <div class="drawer-section">
+        <h3>2. 万一刷错或不开机如何原厂救砖？</h3>
+        <ol>
+          <li>彻底关机并拔掉 USB 线，等待 5 秒。</li>
+          <li>按住对应机型的<strong>物理引导组合键</strong>再短按电源键（或插 USB），强制进入 <code>DISK</code> / <code>USB-Boot</code> / <code>BootLoader</code> 盘。</li>
+          <li>导入你提前备份的<strong>官方原厂固件</strong>，点击「一键自动刷入仪表」恢复。</li>
+          <li>若属于 <code>ZT-DY365</code> / <code>ZT-700</code> / <code>ZT-N2</code> 等通道待核实机型，或已无法挂载 U 盘，请立即停止尝试并联系众仪官方售后。</li>
+        </ol>
+      </div>
+
+      <div class="drawer-section">
+        <h3>3. 真实写入 vs 演示模式边界</h3>
+        <p>本工具同时支持<strong>真实刷写</strong>（本地 Python 引擎或 Chrome/Edge File System Access API 直写）与<strong>无设备演示模式</strong>。演示模式全程带有醒目 <code>[演示模拟 · 未写入真实设备]</code> 徽章，绝不触碰任何真实磁盘；真实写入则会执行安全盘符白名单校验与 <code>SHA-256</code> 读回核验。</p>
+      </div>
+
+      <div class="drawer-section">
+        <h3>4. 官方与开源参考入口</h3>
+        <div class="drawer-links" id="drawerLinks">
+          <!-- Populated from catalog.sources -->
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Inline Catalog Placeholder for Single-File Build -->
+  <!--__INLINE_CATALOG__-->
+  <script src="./svg-panels.js"></script>
+  <script src="./flasher-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
